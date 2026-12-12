@@ -29,17 +29,16 @@ export const projects = [
     description:
       'A marketplace platform with a full REST API: sellers pass KYC verification before they can list products, every product waits for admin approval, and orders run through Stripe and PayPal with per-author commission tracking.',
     points: [
-      '50+ RESTful endpoints, documented and tested in Postman',
+      '50+ RESTful endpoints, documented in Swagger',
       'Role-based access for Admin, Author, and User — enforced per route',
       'KYC seller verification flow with private document storage',
       'Stripe & PayPal checkout, commissions, reviews and ratings',
       'Redis caching and localization — currently in progress',
     ],
     flow: ['Client', 'Sanctum auth', 'RBAC guard', 'Services', 'MySQL', 'Stripe / PayPal'],
-    tech: ['Laravel 11', 'PHP', 'MySQL', 'Sanctum', 'Stripe', 'PayPal', 'Postman'],
+    tech: ['Laravel 11', 'PHP', 'MySQL', 'Sanctum', 'Stripe', 'PayPal', 'Swagger'],
     links: [
       { label: 'GitHub repo', url: 'https://github.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace' },
-      { label: 'API docs', url: 'https://documenter.getpostman.com/view/36684922/2sBYAuRWMz' },
       { label: 'Swagger API docs', url: 'https://devabdallahahmed.github.io/abdallah-portfolio/api-docs/' },
     ],
   },
