@@ -40,6 +40,7 @@ export const projects = [
     links: [
       { label: 'GitHub repo', url: 'https://github.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace' },
       { label: 'API docs', url: 'https://documenter.getpostman.com/view/36684922/2sBYAuRWMz' },
+      { label: 'Swagger API docs', url: 'https://devabdallahahmed.github.io/abdallah-portfolio/api-docs/' },
     ],
   },
   {
