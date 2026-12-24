@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { profile, stats, projects, skillGroups, learning, journey } from './data.js'
 
 /* ---------- helpers ---------- */
@@ -33,84 +33,6 @@ const LinkedinIcon = () => (
   </svg>
 )
 
-/* ---------- terminal hero card ---------- */
-
-const TERM_LINES = [
-  { type: 'cmd', text: 'whoami' },
-  { type: 'out', text: 'abdallah-ahmed — backend developer, cairo' },
-  { type: 'cmd', text: 'php artisan route:list --path=api | wc -l' },
-  { type: 'out', text: '50+ endpoints · sanctum · rbac · kyc' },
-  { type: 'cmd', text: 'curl -s api/marketplace/health' },
-  { type: 'json', text: '{ "status": 200, "payments": ["stripe", "paypal"], "cache": "redis (in progress)" }' },
-]
-
-function Terminal() {
-  const [shown, setShown] = useState(0)
-  const [typed, setTyped] = useState('')
-  const timer = useRef(null)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      setShown(TERM_LINES.length)
-      return
-    }
-    let line = 0
-    let char = 0
-    const step = () => {
-      if (line >= TERM_LINES.length) return
-      const current = TERM_LINES[line]
-      if (current.type === 'cmd') {
-        char += 1
-        setTyped(current.text.slice(0, char))
-        if (char < current.text.length) {
-          timer.current = setTimeout(step, 34)
-        } else {
-          timer.current = setTimeout(() => {
-            setShown(line + 1)
-            setTyped('')
-            line += 1
-            char = 0
-            step()
-          }, 260)
-        }
-      } else {
-        setShown(line + 1)
-        line += 1
-        timer.current = setTimeout(step, 420)
-      }
-    }
-    timer.current = setTimeout(step, 500)
-    return () => clearTimeout(timer.current)
-  }, [])
-
-  const typingLine = TERM_LINES[shown]
-
-  return (
-    <div className="terminal" aria-label="Terminal showing a short profile summary">
-      <div className="term-head">
-        <span className="dot red" /><span className="dot amber" /><span className="dot green" />
-        <span className="term-title">abdallah@laravel: ~/marketplace</span>
-      </div>
-      <div className="term-body">
-        {TERM_LINES.slice(0, shown).map((l, i) =>
-          l.type === 'cmd' ? (
-            <p key={i} className="t-line"><span className="t-prompt">$</span> {l.text}</p>
-          ) : (
-            <p key={i} className={`t-line ${l.type}`}>{l.text}</p>
-          ),
-        )}
-        {typingLine?.type === 'cmd' && (
-          <p className="t-line"><span className="t-prompt">$</span> {typed}<span className="cursor" /></p>
-        )}
-        {shown >= TERM_LINES.length && (
-          <p className="t-line"><span className="t-prompt">$</span> <span className="cursor" /></p>
-        )}
-      </div>
-    </div>
-  )
-}
-
 /* ---------- sections ---------- */
 
 function Nav() {
@@ -141,22 +63,22 @@ function Hero() {
         <div className="hero-copy">
           <p className="status"><span className="pulse" /> {profile.status} · {profile.location}</p>
           <h1>{profile.name}</h1>
-          <p className="role">{profile.role} <span className="accent">— {profile.stack}</span></p>
+          <p className="role">{profile.role}</p>
           <p className="intro">{profile.intro}</p>
           <div className="hero-actions">
-            <a className="btn primary" href="#projects">View projects</a>
+            <a className="btn primary" href="./cv/">Download CV</a>
             <a className="btn ghost" href={`mailto:${profile.email}`}>Get in touch</a>
+            <a className="btn ghost" href="#projects">View projects</a>
             <span className="socials">
               <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
             </span>
           </div>
         </div>
-        <div className="hero-term">
-          <Terminal />
-          <div className="float-chip chip-a">POST /api/orders <b>201</b></div>
-          <div className="float-chip chip-b">kyc.status = <b>approved</b></div>
-        </div>
+        <figure className="hero-shot">
+          <img src="https://raw.githubusercontent.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace/main/public/docs/admin-dashboard.png" alt="Admin dashboard of the marketplace project" />
+          <figcaption>Admin dashboard from my marketplace project — sales, pending KYC, orders.</figcaption>
+        </figure>
       </div>
       <dl className="stats reveal">
         {stats.map((s) => (
@@ -170,10 +92,10 @@ function Hero() {
   )
 }
 
-function SectionHead({ index, title, sub }) {
+function SectionHead({ title, sub }) {
   return (
     <div className="section-head reveal">
-      <p className="kicker"><span className="accent">{index}</span> — {title}</p>
+      <p className="kicker">{title}</p>
       {sub && <h2>{sub}</h2>}
     </div>
   )
@@ -183,7 +105,7 @@ function Projects() {
   const [featured, ...rest] = projects
   return (
     <section className="section" id="projects">
-      <SectionHead index="01" title="Projects" sub="Things I've built and shipped" />
+      <SectionHead title="Projects" sub="Things I've built, with the evidence" />
       <article className="project featured reveal">
         <div className="project-main">
           <p className="featured-tag">Featured project</p>
@@ -200,15 +122,21 @@ function Projects() {
           </div>
         </div>
         <div className="project-side">
-          <p className="side-label">Request flow</p>
-          <ol className="flow">
-            {featured.flow.map((f, i) => (
-              <li key={f}><span>{String(i + 1).padStart(2, '0')}</span>{f}</li>
-            ))}
-          </ol>
+          <div className="decision">
+            <p className="side-label">{featured.decision.title}</p>
+            <p>{featured.decision.body}</p>
+          </div>
           <div className="tech">
             {featured.tech.map((t) => <span key={t}>{t}</span>)}
           </div>
+        </div>
+        <div className="shots">
+          {featured.screenshots.map((shot) => (
+            <figure key={shot.src}>
+              <img src={shot.src} alt={shot.alt} loading="lazy" />
+              <figcaption>{shot.caption} — screenshot from the project repo</figcaption>
+            </figure>
+          ))}
         </div>
       </article>
       <div className="project-grid">
@@ -233,7 +161,7 @@ function Projects() {
 function Skills() {
   return (
     <section className="section" id="skills">
-      <SectionHead index="02" title="Skills" sub="The stack I work with" />
+      <SectionHead title="Skills" sub="The stack I work with" />
       <div className="skill-grid">
         {skillGroups.map((g) => (
           <div className="skill-card reveal" key={g.title}>
@@ -242,7 +170,7 @@ function Skills() {
           </div>
         ))}
       </div>
-      <p className="learning reveal"><span className="t-prompt">$</span> {learning}</p>
+      <p className="learning reveal">{learning}</p>
     </section>
   )
 }
@@ -250,7 +178,7 @@ function Skills() {
 function Journey() {
   return (
     <section className="section" id="journey">
-      <SectionHead index="03" title="Journey" sub="Education & training" />
+      <SectionHead title="Journey" sub="Education & training" />
       <ol className="timeline">
         {journey.map((j) => (
           <li className="reveal" key={j.title}>
@@ -270,7 +198,7 @@ function Journey() {
 function Contact() {
   return (
     <section className="section contact" id="contact">
-      <SectionHead index="04" title="Contact" />
+      <SectionHead title="Contact" />
       <h2 className="contact-big reveal">
         Have a backend role<br />or internship in mind?
       </h2>

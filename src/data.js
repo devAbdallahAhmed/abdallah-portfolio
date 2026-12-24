@@ -2,12 +2,11 @@
 
 export const profile = {
   name: 'Abdallah Ahmed',
-  role: 'Backend Developer',
-  stack: 'Laravel & PHP',
+  role: 'Backend Developer (Laravel/PHP)',
   location: 'Cairo, Egypt',
   status: 'Open to backend internships',
   intro:
-    'Final-year Business Information Systems student at MCI Academy (graduating June 2027). I build REST APIs and backend systems with Laravel — authentication, role-based access, payments, and the business logic in between.',
+    'Business Information Systems student at MCI Academy, graduating June 2027. I build Laravel backends: REST APIs with Sanctum authentication, role-based access, KYC verification, and Stripe/PayPal payments — the marketplace below is the proof, documented in Swagger.',
   email: 'abdallahballo1@gmail.com',
   phone: '+20 100 620 4361',
   github: 'https://github.com/devAbdallahAhmed',
@@ -15,27 +14,35 @@ export const profile = {
 }
 
 export const stats = [
-  { value: '50+', label: 'API endpoints documented' },
-  { value: '3', label: 'Laravel projects shipped' },
-  { value: 'RBAC + KYC', label: 'Access control & verification' },
-  { value: '2', label: 'Payment gateways integrated' },
+  { value: '54', label: 'Swagger operations documented' },
+  { value: '45', label: 'API paths' },
+  { value: '12', label: 'API groups' },
+  { value: 'KYC + RBAC', label: 'Seller verification & access control' },
 ]
 
 export const projects = [
   {
     featured: true,
     title: 'Multi-Vendor Digital Marketplace',
-    tagline: 'Authors sell digital products. Admins approve. Buyers pay. Everyone stays in their lane.',
+    tagline: 'A digital-products marketplace where authors sell after KYC verification and admin approval.',
     description:
       'A marketplace platform with a full REST API: sellers pass KYC verification before they can list products, every product waits for admin approval, and orders run through Stripe and PayPal with per-author commission tracking.',
     points: [
-      '50+ RESTful endpoints, documented in Swagger',
-      'Role-based access for Admin, Author, and User — enforced per route',
-      'KYC seller verification flow with private document storage',
-      'Stripe & PayPal checkout, commissions, reviews and ratings',
+      '54 Swagger-documented operations across 45 paths in 12 API groups',
+      'KYC seller verification with private document storage',
+      'Stripe and PayPal checkout with per-author commission tracking',
+      'Sanctum authentication; Admin, Author, and User roles',
       'Redis caching and localization — currently in progress',
     ],
-    flow: ['Client', 'Sanctum auth', 'RBAC guard', 'Services', 'MySQL', 'Stripe / PayPal'],
+    decision: {
+      title: 'A decision I can defend',
+      body: 'The Admin API runs behind its own auth guard (auth:admin-api), separate from regular user tokens, with a Spatie permission check per admin section — so a normal user token can never reach admin actions like approving KYC or changing payment settings. I wrote an admin-authorization feature test for this; it is in the repo and still to be run locally, so I am not claiming it as verified yet.',
+    },
+    screenshots: [
+      { src: 'https://raw.githubusercontent.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace/main/public/docs/homepagee.png', alt: 'Marketplace homepage', caption: 'Homepage' },
+      { src: 'https://raw.githubusercontent.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace/main/public/docs/admin-dashboard.png', alt: 'Admin dashboard with sales, KYC and orders', caption: 'Admin dashboard' },
+      { src: 'https://raw.githubusercontent.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace/main/public/docs/product-page.png', alt: 'Product listing with filters and categories', caption: 'Product listing' },
+    ],
     tech: ['Laravel 11', 'PHP', 'MySQL', 'Sanctum', 'Stripe', 'PayPal', 'Swagger'],
     links: [
       { label: 'GitHub repo', url: 'https://github.com/devAbdallahAhmed/Multi-Vendor-Digital-Marketplace' },
@@ -83,7 +90,7 @@ export const skillGroups = [
   },
 ]
 
-export const learning = 'Currently learning React with TypeScript, and going deeper into Redis.'
+export const learning = 'Currently learning: React with TypeScript, deeper Redis, and n8n / AI automation as a separate track I am just starting — no production experience there yet.'
 
 export const journey = [
   {
