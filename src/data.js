@@ -51,9 +51,9 @@ export const projects = [
   },
   {
     title: 'Hotel Management System',
-    tagline: 'Rooms, bookings, and the full reservation cycle.',
+    tagline: 'Guests book a room and pay with PayPal; admins run on a separate guard.',
     description:
-      'Booking and room management with secure authentication and an admin side for managing rooms and reservations, built with Laravel and Blade.',
+      'Room booking with a PayPal payment flow guarded by price-check middleware, a separate auth:admin guard for the hotel dashboard (hotels, rooms, admins), and a my-bookings page for guests. Built with Laravel and Blade.',
     tech: ['Laravel', 'PHP', 'MySQL', 'Blade'],
     links: [
       { label: 'GitHub repo', url: 'https://github.com/devAbdallahAhmed/Hotel-Booking-Managemen.php' },
@@ -61,9 +61,9 @@ export const projects = [
   },
   {
     title: 'Invoice Management System',
-    tagline: 'Invoicing with an admin dashboard.',
+    tagline: 'Invoices tracked as paid, unpaid, or partially paid — with attachments.',
     description:
-      'Invoice creation and management with an administrative dashboard and database-driven workflows, built with Laravel and MySQL.',
+      'Invoice management with paid/unpaid/partial status tracking, file attachments per invoice, archiving, print and Excel export, plus invoice and customer reports with search. Roles and users are managed behind auth. Built with Laravel and MySQL.',
     tech: ['Laravel', 'PHP', 'MySQL'],
     links: [
       { label: 'GitHub repo', url: 'https://github.com/devAbdallahAhmed/invoices_project.php' },
